@@ -220,5 +220,9 @@
   <class name="RooSumTwoExpPdf" />
   <class name="RooPowerLawPdf" />
   <class name="RooSumTwoPowerLawPdf" />
+	<class name="AsymGenGaussian" />
+	<class name="EXModGaus" />
+	<class name="ModGaus" />
+	<class name="NormPow" />
   <class name="CombineUtils" />
 </lcgdict>

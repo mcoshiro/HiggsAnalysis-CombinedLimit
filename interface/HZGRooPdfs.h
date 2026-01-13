@@ -16,6 +16,9 @@
 #include "RooAbsPdf.h"
 #include "RooRealProxy.h"
 #include "RooListProxy.h"
+#include "RooCategoryProxy.h"
+#include "RooAbsReal.h"
+#include "RooAbsCategory.h"
 
 class RooRealVar;
 class RooArgList ;
@@ -75,6 +78,145 @@ private:
   ClassDefOverride(RooGaussStepBernstein,1) // Bernstein polynomial PDF with step function convoluted with gaussian
 };
 
+class ModGaus : public RooAbsPdf {
+public:
+  ModGaus() {} ;
+  ModGaus(const char *name, const char *title,
+              RooAbsReal& _m,
+              RooAbsReal& _m0,
+              RooAbsReal& _vl,
+              RooAbsReal& _vr,
+              RooAbsReal& _s0,
+              RooAbsReal& _sl,
+              RooAbsReal& _sh,
+              double xlow_,
+              double xhigh_);
+  ModGaus(const ModGaus& other, const char* name=0) ;
+  virtual TObject* clone(const char* newname) const { return new ModGaus(*this,newname); }
+  inline virtual ~ModGaus() { }
+  virtual bool selfNormalized() const {
+    return true;
+  }
+  void updateNorm(std::vector<Double_t> fitpars) const;
 
+protected:
+
+  RooRealProxy m ;
+  RooRealProxy m0 ;
+  RooRealProxy vl ;
+  RooRealProxy vr ;
+  RooRealProxy s0 ;
+  RooRealProxy sl ;
+  RooRealProxy sh ;
+  double lowx;
+  double highx;
+  Double_t evaluate() const ;
+
+private:
+  mutable std::vector<Double_t> current;
+  mutable Double_t norm;
+
+  ClassDef(ModGaus,1) // Your description goes here...
+};
+
+class NormPow : public RooAbsPdf {
+  public:
+    NormPow() {};
+    NormPow(const char *name, const char *title,
+      RooAbsReal& _m,
+      RooAbsReal& _t,
+      RooAbsReal& _p,
+      double xhigh_);
+    NormPow(const NormPow& other, const char* name=0) ;
+    virtual TObject* clone(const char* newname) const { return new NormPow(*this,newname); }
+    inline virtual ~NormPow() { }
+    virtual bool selfNormalized() const {
+      return true;
+    }
+  protected:
+    RooRealProxy m ;
+    RooRealProxy t ;
+    RooRealProxy p ;
+    double xhigh;
+    Double_t evaluate() const ;
+
+    ClassDef(NormPow,1)
+};
+
+class AsymGenGaussian : public RooAbsPdf {
+public:
+  AsymGenGaussian() {} ;
+  AsymGenGaussian(const char *name, const char *title,
+              RooAbsReal& _m,
+              RooAbsReal& _kappa,
+              RooAbsReal& _alpha,
+              RooAbsReal& _xsi,
+//              RooAbsReal& _sigma,
+              double xlow_,
+              double xhigh_);
+  AsymGenGaussian(const AsymGenGaussian& other, const char* name=0) ;
+  virtual TObject* clone(const char* newname) const { return new AsymGenGaussian(*this,newname); }
+  inline virtual ~AsymGenGaussian() { }
+  virtual bool selfNormalized() const {
+    return true;
+  }
+  void updateNorm(std::vector<Double_t> fitpars) const;
+
+protected:
+
+  RooRealProxy m ;
+  RooRealProxy kappa ;
+  RooRealProxy alpha ;
+//  RooRealProxy sigma ;
+  RooRealProxy xsi ;
+
+  double xlow;
+  double xhigh;
+  Double_t evaluate() const ;
+
+private:
+  mutable std::vector<Double_t> current;
+  mutable Double_t norm;
+  //Double_t mfunc(Double_t* x, Double_t* pr);
+
+  ClassDef(AsymGenGaussian,1) // Your description goes here...
+};
+
+class EXModGaus : public RooAbsPdf {
+public:
+  EXModGaus() {} ;
+  EXModGaus(const char *name, const char *title,
+              RooAbsReal& _m,
+              RooAbsReal& _mu,
+              RooAbsReal& _sig,
+              RooAbsReal& _lambda,
+              double xlow_,
+              double xhigh_);
+  EXModGaus(const EXModGaus& other, const char* name=0) ;
+  virtual TObject* clone(const char* newname) const { return new EXModGaus(*this,newname); }
+  inline virtual ~EXModGaus() { }
+  virtual bool selfNormalized() const {
+    return true;
+  }
+  void updateNorm(std::vector<Double_t> fitpars) const;
+
+protected:
+
+  RooRealProxy m ;
+  RooRealProxy mu ;
+  RooRealProxy sig ;
+  RooRealProxy lambda ;
+
+  double xlow;
+  double xhigh;
+  Double_t evaluate() const ;
+
+private:
+  mutable std::vector<Double_t> current;
+  mutable Double_t norm;
+  //Double_t EXModGaus::mfunc(Double_t* x, Double_t* pr);
+
+  ClassDef(EXModGaus,1) // Your description goes here...
+};
 
 #endif
