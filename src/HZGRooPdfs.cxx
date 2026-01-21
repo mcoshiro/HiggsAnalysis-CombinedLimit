@@ -835,46 +835,52 @@ Double_t RooGaussStepBernstein::analyticalIntegral(Int_t code,
   return result;
 }
 
+
 ClassImp(ModGaus); 
 
- ModGaus::ModGaus(const char *name, const char *title, 
-                        RooAbsReal& _m,
-                        RooAbsReal& _m0,
-                        RooAbsReal& _vl,
-                        RooAbsReal& _vr,
-                        RooAbsReal& _s0,
-                        RooAbsReal& _sl,
-                        RooAbsReal& _sh,
-		                double xlow_,
-                        double xhigh_) :
-   RooAbsPdf(name,title), 
-   m("m","m",this,_m),
-   m0("m0","m0",this,_m0),
-   vl("vl","vl",this,_vl),
-   vr("vr","vr",this,_vr),
-   s0("s0","s0",this,_s0),
-   sl("sl","sl",this,_sl),
-   sh("sh","sh",this,_sh),
-   lowx(xlow_),
-   highx(xhigh_)
- {
- } 
+
+//_____________________________________________________________________________
+ModGaus::ModGaus(const char *name, const char *title, 
+                       RooAbsReal& _m,
+                       RooAbsReal& _m0,
+                       RooAbsReal& _vl,
+                       RooAbsReal& _vr,
+                       RooAbsReal& _s0,
+                       RooAbsReal& _sl,
+                       RooAbsReal& _sh,
+                       double xlow_,
+                       double xhigh_) :
+  RooAbsPdf(name,title), 
+  m("m","m",this,_m),
+  m0("m0","m0",this,_m0),
+  vl("vl","vl",this,_vl),
+  vr("vr","vr",this,_vr),
+  s0("s0","s0",this,_s0),
+  sl("sl","sl",this,_sl),
+  sh("sh","sh",this,_sh),
+  lowx(xlow_),
+  highx(xhigh_)
+{
+} 
 
 
- ModGaus::ModGaus(const ModGaus& other, const char* name) :  
-   RooAbsPdf(other,name), 
-   m("m",this,other.m),
-   m0("m0",this,other.m0),
-   vl("vl",this,other.vl),
-   vr("vr",this,other.vr),
-   s0("s0",this,other.s0),
-   sl("sl",this,other.sl),
-   sh("sh",this,other.sh),
-    lowx(other.lowx),
-    highx(other.highx)
- { 
- } 
+//_____________________________________________________________________________
+ModGaus::ModGaus(const ModGaus& other, const char* name) :  
+  RooAbsPdf(other,name), 
+  m("m",this,other.m),
+  m0("m0",this,other.m0),
+  vl("vl",this,other.vl),
+  vr("vr",this,other.vr),
+  s0("s0",this,other.s0),
+  sl("sl",this,other.sl),
+  sh("sh",this,other.sh),
+   lowx(other.lowx),
+   highx(other.highx)
+{ 
+} 
 
+
+//_____________________________________________________________________________
 // Type 0
 Double_t mfunc(Double_t* x, Double_t* pr){
   Double_t width, power;
@@ -884,6 +890,9 @@ Double_t mfunc(Double_t* x, Double_t* pr){
   return exp(-1*pow(fabs((x[0]-pr[0])/width), power));
 
 }
+
+
+//_____________________________________________________________________________
 void ModGaus::updateNorm(std::vector<Double_t> fitpars) const{
     if (fitpars != current) {
         int nbins = 10000;
@@ -901,6 +910,8 @@ void ModGaus::updateNorm(std::vector<Double_t> fitpars) const{
     }
 }
 
+
+//_____________________________________________________________________________
 Double_t ModGaus::evaluate() const
 {
   // ENTER EXPRESSION IN TERMS OF VARIABLE ARGUMENTS HERE
@@ -917,79 +928,57 @@ Double_t ModGaus::evaluate() const
   return exp(-1*pow(fabs((m-m0)/width), power))/norm;
 }
 
-ClassImp(NormPow); 
-
-NormPow::NormPow(const char *name, const char *title,
-      RooAbsReal& _m,
-      RooAbsReal& _t,
-      RooAbsReal& _p,
-      double xhigh_):
-      RooAbsPdf(name,title),
-      m("m","m",this,_m),
-      t("t","t",this,_t),
-      p("p","p",this,_p),
-      xhigh(xhigh_)
-      {}
-
-NormPow::NormPow(const NormPow& other, const char* name) :  
-  RooAbsPdf(other,name), 
-  m("m",this,other.m),
-  t("t",this,other.t),
-  p("p",this,other.p),
-  xhigh(other.xhigh)
-  {}
-
-Double_t NormPow::evaluate() const {
-  Double_t norm = (pow(xhigh, 1+p) - pow(t, 1+p))/(1+p);
-  if (m <= t) return 0;
-  else return pow(m, p)/norm;
-}
 
 ClassImp(AsymGenGaussian); 
 
- AsymGenGaussian::AsymGenGaussian(const char *name, const char *title, 
-                        RooAbsReal& _m,
-                        RooAbsReal& _kappa,
-                        RooAbsReal& _alpha,
-                        RooAbsReal& _xsi,
-//                        RooAbsReal& _sigma,
-            		        double xlow_,
-                        double xhigh_) :
-   RooAbsPdf(name,title), 
-   m(        "m",     "m", this, _m),
-   kappa("kappa", "kappa", this, _kappa),
-   alpha("alpha", "alpha", this, _alpha),
-   xsi(    "xsi",   "xsi", this, _xsi),
+
+//_____________________________________________________________________________
+AsymGenGaussian::AsymGenGaussian(const char *name, const char *title, 
+                       RooAbsReal& _m,
+                       RooAbsReal& _kappa,
+                       RooAbsReal& _alpha,
+                       RooAbsReal& _xsi,
+//                       RooAbsReal& _sigma,
+                       double xlow_,
+                       double xhigh_) :
+  RooAbsPdf(name,title), 
+  m(        "m",     "m", this, _m),
+  kappa("kappa", "kappa", this, _kappa),
+  alpha("alpha", "alpha", this, _alpha),
+  xsi(    "xsi",   "xsi", this, _xsi),
 //   sigma("sigma", "sigma", this, _sigma),
-   xlow(xlow_),
-   xhigh(xhigh_)
- { 
- } 
+  xlow(xlow_),
+  xhigh(xhigh_)
+{ 
+} 
 
 
- AsymGenGaussian::AsymGenGaussian(const AsymGenGaussian& other, const char* name) :  
-   RooAbsPdf(other,name), 
-   m(        "m", this, other.m),
-   kappa("kappa", this, other.kappa),
-   alpha("alpha", this, other.alpha),
-   xsi(    "xsi", this, other.xsi),
+//_____________________________________________________________________________
+AsymGenGaussian::AsymGenGaussian(const AsymGenGaussian& other, const char* name) :  
+  RooAbsPdf(other,name), 
+  m(        "m", this, other.m),
+  kappa("kappa", this, other.kappa),
+  alpha("alpha", this, other.alpha),
+  xsi(    "xsi", this, other.xsi),
 //   sigma("sigma", this, other.sigma),
-   xlow(other.xlow),
-   xhigh(other.xhigh)
- { 
- } 
+  xlow(other.xlow),
+  xhigh(other.xhigh)
+{ 
+} 
 
 
- // Original
+//_____________________________________________________________________________
+// Original
 Double_t agg_mfunc(Double_t* x, Double_t* pr){
   Double_t y = (x[0] - pr[2])/pr[1];
   if(fabs(pr[0])>0.01){
     y = -1.0/pr[0]*TMath::Log(1-pr[0]*y);
   }
   return TMath::Gaus(y,1.0)/(pr[1]-pr[0]*(x[0]-pr[2]));
-
 }
 
+
+//_____________________________________________________________________________
 void AsymGenGaussian::updateNorm(std::vector<Double_t> fitpars) const{
     if (fitpars != current) {
         int nbins = 10000;
@@ -1007,61 +996,70 @@ void AsymGenGaussian::updateNorm(std::vector<Double_t> fitpars) const{
     }
 }
 
+
+//_____________________________________________________________________________
 Double_t AsymGenGaussian::evaluate() const 
- { 
-   // ENTER EXPRESSION IN TERMS OF VARIABLE ARGUMENTS HERE 
-  std::vector<Double_t> vect;
-  vect.push_back(kappa); vect.push_back(alpha); vect.push_back(xsi);// vect.push_back(sigma);
-  updateNorm(vect);
-  vect.clear();
-  current.clear();
-  current.insert(current.end(), {kappa, alpha, xsi}); //, sigma});  
-  Double_t y = (m-xsi)/alpha;
-  if(fabs(kappa)>0.01){
-    y = -1.0/kappa*TMath::Log(1-kappa*y);
-  }
-  return TMath::Gaus(y,1.0)/(alpha-kappa*(m-xsi))/norm;
+{ 
+  // ENTER EXPRESSION IN TERMS OF VARIABLE ARGUMENTS HERE 
+ std::vector<Double_t> vect;
+ vect.push_back(kappa); vect.push_back(alpha); vect.push_back(xsi);// vect.push_back(sigma);
+ updateNorm(vect);
+ vect.clear();
+ current.clear();
+ current.insert(current.end(), {kappa, alpha, xsi}); //, sigma});  
+ Double_t y = (m-xsi)/alpha;
+ if(fabs(kappa)>0.01){
+   y = -1.0/kappa*TMath::Log(1-kappa*y);
  }
+ return TMath::Gaus(y,1.0)/(alpha-kappa*(m-xsi))/norm;
+}
+
 
 ClassImp(EXModGaus); 
 
- EXModGaus::EXModGaus(const char *name, const char *title, 
-                        RooAbsReal& _m,
-                        RooAbsReal& _mu,
-                        RooAbsReal& _sig,
-                        RooAbsReal& _lambda,
-		                    double xlow_,
-                        double xhigh_) :
-   RooAbsPdf(name,title), 
-   m("m", "m", this, _m),
-   mu("mu", "mu", this, _mu),
-   sig("sig", "sig", this, _sig),
-   lambda("lambda", "lambda", this, _lambda),
-   xlow(xlow_),
-   xhigh(xhigh_)
- { 
- } 
+
+//_____________________________________________________________________________
+EXModGaus::EXModGaus(const char *name, const char *title, 
+                       RooAbsReal& _m,
+                       RooAbsReal& _mu,
+                       RooAbsReal& _sig,
+                       RooAbsReal& _lambda,
+                       double xlow_,
+                       double xhigh_) :
+  RooAbsPdf(name,title), 
+  m("m", "m", this, _m),
+  mu("mu", "mu", this, _mu),
+  sig("sig", "sig", this, _sig),
+  lambda("lambda", "lambda", this, _lambda),
+  xlow(xlow_),
+  xhigh(xhigh_)
+{ 
+} 
 
 
- EXModGaus::EXModGaus(const EXModGaus& other, const char* name) :  
-   RooAbsPdf(other,name), 
-   m("m", this,other.m),
-   mu("mu", this,other.mu),
-   sig("sig", this,other.sig),
-   lambda("lambda", this,other.lambda),
-   xlow(other.xlow),
-   xhigh(other.xhigh)
- { 
- } 
+//_____________________________________________________________________________
+EXModGaus::EXModGaus(const EXModGaus& other, const char* name) :  
+  RooAbsPdf(other,name), 
+  m("m", this,other.m),
+  mu("mu", this,other.mu),
+  sig("sig", this,other.sig),
+  lambda("lambda", this,other.lambda),
+  xlow(other.xlow),
+  xhigh(other.xhigh)
+{ 
+} 
 
+
+//_____________________________________________________________________________
 Double_t exmg_mfunc(Double_t* x, Double_t* pr){
   Double_t sqrt2 = 1.414213562;
   Double_t erfc_comp  = TMath::Erfc( (pr[0] + pr[2]*pr[1]*pr[1] - x[0])/(sqrt2*pr[1]) );
   Double_t gauss_comp = TMath::Exp( pr[2]/2.0*(2*pr[0] + pr[2]*pr[1]*pr[1] - 2.0*x[0])); 
   return pr[2]/2.0*gauss_comp*erfc_comp;
-
 }
 
+
+//_____________________________________________________________________________
 void EXModGaus::updateNorm(std::vector<Double_t> fitpars) const{
     if (fitpars != current) {
         int nbins = 10000;
@@ -1079,9 +1077,11 @@ void EXModGaus::updateNorm(std::vector<Double_t> fitpars) const{
     }
 }
 
- Double_t EXModGaus::evaluate() const 
- { 
-   // ENTER EXPRESSION IN TERMS OF VARIABLE ARGUMENTS HERE 
+
+//_____________________________________________________________________________
+Double_t EXModGaus::evaluate() const 
+{ 
+  // ENTER EXPRESSION IN TERMS OF VARIABLE ARGUMENTS HERE 
   Double_t width, power;
   std::vector<Double_t> vect;
   vect.push_back(mu); vect.push_back(sig); vect.push_back(lambda);
@@ -1089,12 +1089,12 @@ void EXModGaus::updateNorm(std::vector<Double_t> fitpars) const{
   vect.clear();
   current.clear();
   current.insert(current.end(), {mu, sig, lambda});  
- 
+
   //Defines the return here
   Double_t sqrt2 = 1.414213562;
   Double_t erfc_comp  = TMath::Erfc( (mu + lambda*sig*sig - m)/(sqrt2*sig) );
   Double_t gauss_comp = TMath::Exp( lambda/2.0*(2*mu + lambda*sig*sig - 2*m)); 
   return lambda/2.0*gauss_comp*erfc_comp/norm;
- }
 //  return exp(-1*pow(fabs((m-m0)/width), power))/norm;
+}
 
